@@ -1,16 +1,12 @@
 using UnityEngine;
 
-public class BombCount : MonoBehaviour
+public class BombCount : PowerUp
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private int bombIncrease = 1;
+
+    protected override void Apply(PlayerStats stats)
     {
-        
+        stats.AddBomb(bombIncrease);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

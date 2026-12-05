@@ -6,10 +6,12 @@ public class Bomb : MonoBehaviour
     [SerializeField] private float fuseTime = 3f;
 
     private BombController owner;
+    private int blastRadius;
 
-    public void Initialize(BombController bombController)
+    public void Initialize(BombController bombController, int radius)
     {
         owner = bombController;
+        blastRadius = radius;
 
         StartCoroutine(Fuse());
     }
@@ -27,7 +29,7 @@ public class Bomb : MonoBehaviour
 
         if (explosionManager != null)
         {
-            explosionManager.CreateExplosion(transform.position);
+            explosionManager.CreateExplosion(transform.position, blastRadius);
 
         }
 

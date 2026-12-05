@@ -1,16 +1,11 @@
 using UnityEngine;
 
-public class RangeBoost : MonoBehaviour
+public class RangeBoost : PowerUp
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private int blastRadiusIncrease = 1;
 
-    // Update is called once per frame
-    void Update()
+    protected override void Apply(PlayerStats stats)
     {
-        
+        stats.AddBlastRadius(blastRadiusIncrease);
     }
 }

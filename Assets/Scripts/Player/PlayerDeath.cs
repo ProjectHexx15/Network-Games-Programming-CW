@@ -1,0 +1,82 @@
+using UnityEngine;
+using System.Collections;
+
+public class PlayerDeath : MonoBehaviour
+{
+    private Animator animator;
+
+    private RespawnController respawnController;
+
+    [SerializeField] private PlayerAnimationController animationController;
+
+    private float deathAnimationDuration = 1.0f;
+
+    private bool dying;
+
+    private void Awake()
+    {
+        respawnController = GetComponent<RespawnController>();
+
+        animationController = GetComponent<PlayerAnimationController>();
+    }
+
+    public void Die(bool permanentDeath)
+    {
+        if (dying)
+        {
+            return;
+        }
+
+        StartCoroutine(DeathRoutine(permanentDeath));
+    }
+
+    private IEnumerator DeathRoutine(bool permanentDeath)
+    {
+        dying = true;
+
+        DisablePlayer();
+
+        animationController.PlayDeathAnimation(deathAnimationDuration);
+
+        yield return new WaitForSeconds(deathAnimationDuration);
+
+        if(permanentDeath)
+        {
+            gameObject.SetActive(false);
+        }
+        else
+        {
+           StartCoroutine(respawnController.RespawnRoutine());
+        }
+
+        dying = false;
+    }
+
+    private void DisablePlayer()
+    {
+        GetComponent<MovementController>().enabled = false;
+        GetComponent<PlayerInputHandler>().enabled = false;
+        GetComponent<BombController>().enabled = false;
+
+        Collider2D collider = GetComponent<Collider2D>();
+
+        if (collider != null)
+        {
+            collider.enabled = false;
+        }
+    }
+
+    public void EnablePlayer()
+    {
+        GetComponent<MovementController>().enabled = true;
+        GetComponent<PlayerInputHandler>().enabled = true;
+        GetComponent<BombController>().enabled = true;
+
+        Collider2D collider = GetComponent<Collider2D>();
+
+        if (collider != null)
+        {
+            collider.enabled = true;
+        }
+    }
+}

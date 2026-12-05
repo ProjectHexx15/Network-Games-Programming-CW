@@ -13,11 +13,11 @@ TagManager:
   - Player
   - Water
   - UI
-  - Stage
+  - Destructible
   - Bomb
   - Explosion
   - Item
-  - 
+  - Indestructible
   - 
   - 
   - 

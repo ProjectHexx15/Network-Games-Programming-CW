@@ -13,13 +13,13 @@ public class PlayerInputHandler : MonoBehaviour
         movementController = GetComponent<MovementController>();
 
         playerInput = new PlayerInput();
-
-        playerInput.Player.Move.performed += OnMove;
-        playerInput.Player.Move.canceled += OnMoveCanceled;
     }
 
     private void OnEnable()
     {
+        playerInput.Player.Move.performed += OnMove;
+        playerInput.Player.Move.canceled += OnMoveCanceled;
+
         playerInput.Player.Enable();
     }
 

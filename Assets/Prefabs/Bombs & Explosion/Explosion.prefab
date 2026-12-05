@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 1297482970939204622}
   - component: {fileID: 4710407256488142492}
   - component: {fileID: 6011772326580950245}
-  m_Layer: 0
+  - component: {fileID: -1023378922441990486}
+  m_Layer: 8
   m_Name: Explosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,6 +108,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosionSpriteController
   spriteAnimation: {fileID: 2039004953344444696}
+--- !u!114 &-1023378922441990486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484031657919509294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b92e19776deaed949b95adbaac5c739d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExplosionDamage
 --- !u!1 &6672759505107872675
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,7 +131,7 @@ GameObject:
   - component: {fileID: 8858617693300367872}
   - component: {fileID: 7279568626821700584}
   - component: {fileID: 2039004953344444696}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ExplosionSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

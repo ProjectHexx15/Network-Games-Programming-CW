@@ -10,6 +10,7 @@ public class BombController : MonoBehaviour
     public InputAction placeBombAction;
 
     private PlayerStats stats;
+
     private int bombsRemaining;
 
 
@@ -31,8 +32,6 @@ public class BombController : MonoBehaviour
 
     private void Update()
     {
-
-
         if (bombsRemaining > 0 && placeBombAction.WasPressedThisFrame())
         {
             PlaceBomb();
@@ -50,8 +49,8 @@ public class BombController : MonoBehaviour
         GameObject bombObject = Instantiate(bombPrefab, position, Quaternion.identity);
         Bomb bomb = bombObject.GetComponent<Bomb>();
 
-        bomb.Initialize(this);
-
+        bomb.Initialize(this, stats.BlastRadius);
+        
         bombsRemaining--;
 
     }

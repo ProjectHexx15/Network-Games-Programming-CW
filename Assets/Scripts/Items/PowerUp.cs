@@ -1,16 +1,21 @@
 using UnityEngine;
 
-public class PowerUp : MonoBehaviour
+public abstract class PowerUp : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected abstract void Apply(PlayerStats stats);
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        PlayerStats playerStats = collision.GetComponent<PlayerStats>();
+
+        if (playerStats == null)
+        {
+            return;
+        }
+
+        Apply(playerStats);
+
+        Destroy(gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

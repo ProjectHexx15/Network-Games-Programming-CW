@@ -7,6 +7,7 @@ public class MovementController : MonoBehaviour
     [SerializeField] private float speed = 5f;
 
     private Rigidbody2D rb;
+    private PlayerStats stats;
 
     public Vector2 MovementInput { get; private set; }
 
@@ -17,6 +18,7 @@ public class MovementController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        stats = GetComponent<PlayerStats>();
     }
 
     public void SetInput(Vector2 input)
@@ -43,6 +45,6 @@ public class MovementController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = MovementInput * speed;
+        rb.linearVelocity = MovementInput * stats.MoveSpeed;
     }
 }

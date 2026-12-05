@@ -1,16 +1,11 @@
 using UnityEngine;
 
-public class SpeedBoost : MonoBehaviour
+public class SpeedBoost : PowerUp
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private float speedIncrease = 1f;
 
-    // Update is called once per frame
-    void Update()
+    protected override void Apply(PlayerStats stats)
     {
-        
+        stats.AddSpeed(speedIncrease);
     }
 }

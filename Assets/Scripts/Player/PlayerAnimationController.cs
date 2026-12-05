@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerAnimationController : MonoBehaviour
 {
@@ -15,10 +16,19 @@ public class PlayerAnimationController : MonoBehaviour
     [SerializeField] private Sprite idleLeft;
     [SerializeField] private Sprite idleRight;
 
+    [SerializeField] private Sprite[] deathSprites;
+
     [SerializeField] private PlayerSpriteAnimation spriteAnimation;
+
+    private bool isDead;
 
     private void Update()
     {
+        if(isDead)
+        {
+            return;
+        }   
+
         if (movementController.IsMoving)
         {
             spriteAnimation.Play(movementController.Facing);
@@ -30,6 +40,33 @@ public class PlayerAnimationController : MonoBehaviour
             SetIdleSprite();
 
         }
+    }
+
+    public void PlayDeathAnimation(float duration)
+    {
+        if(!isDead)
+        {
+            StartCoroutine(DeathAnimationCoroutine(duration));
+        }
+    }
+
+    private IEnumerator DeathAnimationCoroutine(float duration)
+    {
+        isDead = true;
+        spriteAnimation.Stop();
+
+        foreach (Sprite frame in deathSprites)
+        {
+            spriteRenderer.sprite = frame;
+            yield return new WaitForSeconds(duration / deathSprites.Length);
+        }
+    }
+
+    public void ResetAnimationState()
+    {
+        isDead = false;
+        spriteAnimation.Stop();
+        SetIdleSprite();
     }
 
     private void PlayAnimation(FacingDirection direction)

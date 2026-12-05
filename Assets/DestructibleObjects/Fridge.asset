@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a34272cab499014f878a00d7931e5f1, type: 3}
+  m_Name: Fridge
+  m_EditorClassIdentifier: Assembly-CSharp::DestructibleObjectData
+  Tile: {fileID: 11400000, guid: 1f75dd7bc56f9ce4b8141648b951f475, type: 2}
+  BrokenSprite: {fileID: 2094367798, guid: d4d8f9ece5ea62645b2fadf5515781ad, type: 3}
+  BreakDuration: 0.5
+  DropChance: 0.5
+  PosibleDrops:
+  - {fileID: 384770549048525515, guid: 70806a8137af13c4e8317cd54cbc850c, type: 3}
+  - {fileID: 990768866587414406, guid: 90518d415d5b3c942bab49f427aa0e51, type: 3}
+  - {fileID: 8268058400223868911, guid: 99e98ec0f0773cb4eb7fa4f3b408d20b, type: 3}
