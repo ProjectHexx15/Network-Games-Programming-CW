@@ -32,9 +32,15 @@ public class PlayerInputHandler : NetworkBehaviour
         playerInput.Player.Move.canceled -= OnMoveCanceled;
     }
 
+    private void OnMoveServerAuth(InputAciton.CallbackContext ctx)
+    {
+        Vector2 input = ctx.ReadValue<Vector2>();
+
+        Vector2 direction = Vector2.zero;
+    }
+
     private void OnMove(InputAction.CallbackContext ctx)
     {
- 
         if(!IsOwner) return;
 
         Vector2 input = ctx.ReadValue<Vector2>();

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 253e95f3ed4970e4692f36c8b0f8a3ac
+guid: 54e5e0ff5c696fe46a35e41a10b6a12a
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,359 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 224
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6edd5048d1bd28d4d9eeb3f2133c4d4b
-      internalID: 252787635
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_1
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 224
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a03d2b41030d3b343aeb43f40f40b16b
-      internalID: -1696225563
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_2
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 224
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 28bf1b004bdaac0498204213e9cdabef
-      internalID: -1264212147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_3
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 224
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3947e7f89a24cdf4f80c8e80dd6ca3ec
-      internalID: -906322456
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_4
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 192
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 132e41aa2412bc045bdf63d6aade6549
-      internalID: 1432645988
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_5
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 192
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 491b1e2a9b1e83f48979c109d4fbe041
-      internalID: 1178621120
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_6
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 192
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 13cc2d788ec1fa14d93c071dacc40869
-      internalID: 1917874774
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_7
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 192
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a0cbe239d2020a94fa5cd31d080196f0
-      internalID: -517727268
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_8
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 160
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5842831d8113ac243945706e33391094
-      internalID: -1140217171
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_9
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 160
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 29b3597e4f90b2d469e0f830f588b5c2
-      internalID: 869891599
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_10
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 160
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0267887ee4cb4464ba5836101d040150
-      internalID: -977539384
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_11
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 160
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a7ab7526f748e548830a9a6334958c9
-      internalID: -1682181392
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_12
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 128
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7fcdcc7ef643e9743ae653a13027781a
-      internalID: 573909448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_13
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 128
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dd32359737d6e374d89fbfb002ae10fa
-      internalID: 348617507
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_14
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 128
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 29528ea73f681e142bfe41ef00c2b156
-      internalID: 1233756171
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_15
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 128
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c6351bec0a941824087a26445f6e6cd8
-      internalID: 686875465
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerWalk-Sheet_16
+      name: PlayerDeath-Sheet 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -477,14 +125,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1da2a5b732c48f742a087875e3be403f
-      internalID: -2035217014
+      spriteID: be36385f83785dd47a8139d9fcff113c
+      internalID: -747519981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_17
+      name: PlayerDeath-Sheet 1_1
       rect:
         serializedVersion: 2
         x: 32
@@ -499,14 +147,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a54833c633ae01c49a71573d1cc61f54
-      internalID: 1448301557
+      spriteID: 4f1b54683c0012348857f74fa1e37864
+      internalID: -1699220403
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_18
+      name: PlayerDeath-Sheet 1_2
       rect:
         serializedVersion: 2
         x: 64
@@ -521,14 +169,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3af5ef564f703d14d985d7e04a3cebd8
-      internalID: 1015806630
+      spriteID: 0875f5c75a6a42141a6bef53aa645ae2
+      internalID: 1311642986
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_19
+      name: PlayerDeath-Sheet 1_3
       rect:
         serializedVersion: 2
         x: 96
@@ -543,14 +191,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5c2588a0781be24287f7f02d10aefa6
-      internalID: 1758156246
+      spriteID: 1f237f094bc91f445a32946221e572f3
+      internalID: -1824319230
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_20
+      name: PlayerDeath-Sheet 1_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 167b278f8a323994fbfd50eb99435638
+      internalID: -446787393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDeath-Sheet 1_5
       rect:
         serializedVersion: 2
         x: 0
@@ -565,14 +235,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34d7f8425824b0f42821402f51d9610a
-      internalID: 1518345229
+      spriteID: 7f578fbc0b7cc4842931263e47592988
+      internalID: -1673721475
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_21
+      name: PlayerDeath-Sheet 1_6
       rect:
         serializedVersion: 2
         x: 32
@@ -587,14 +257,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 271c5a7569ae980479b1c12c9e7372d7
-      internalID: 519905942
+      spriteID: 3b6874bdc6f35f042a5a6d680475ed60
+      internalID: -1820352455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_22
+      name: PlayerDeath-Sheet 1_7
       rect:
         serializedVersion: 2
         x: 64
@@ -609,14 +279,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a99ba9ecd1bed174fa7b02442b36bb7d
-      internalID: -414612722
+      spriteID: c22706ec8928eb94fac5508845ceb5e3
+      internalID: -224526485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_23
+      name: PlayerDeath-Sheet 1_8
       rect:
         serializedVersion: 2
         x: 96
@@ -631,14 +301,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42dfe91ee1c4b8c4eb848f90d72c3a18
-      internalID: -1840673359
+      spriteID: 55a23fed3ac0dbe41b34fa1ccfe095af
+      internalID: 1176601155
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_24
+      name: PlayerDeath-Sheet 1_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ad50c1bb77c7a448fff870d24a2da3
+      internalID: 733748309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDeath-Sheet 1_10
       rect:
         serializedVersion: 2
         x: 0
@@ -653,14 +345,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae2f5e9513af1e84d9658d3a05a4ee0a
-      internalID: 1200012530
+      spriteID: 68a5c3d3247473c4291ed9959c4aad65
+      internalID: -1439142145
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_25
+      name: PlayerDeath-Sheet 1_11
       rect:
         serializedVersion: 2
         x: 32
@@ -675,14 +367,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b7db9b3448c5c54794f1a01c32e5c7a
-      internalID: -1534586697
+      spriteID: 9c53f45f9edd094458b2279d66b658ae
+      internalID: 1442130163
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_26
+      name: PlayerDeath-Sheet 1_12
       rect:
         serializedVersion: 2
         x: 64
@@ -697,14 +389,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95cb65347f62c714d9f127cbf0016dcd
-      internalID: 1203696996
+      spriteID: e85a3bdd68cc06e4d8ec66767d325364
+      internalID: -2135831794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_27
+      name: PlayerDeath-Sheet 1_13
       rect:
         serializedVersion: 2
         x: 96
@@ -719,14 +411,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8550fffb6a0354f47a1bc7f2a5c437a2
-      internalID: 1427010743
+      spriteID: 7189f19dc8f099b4fb6f7f802aa2b435
+      internalID: 1847494486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_28
+      name: PlayerDeath-Sheet 1_14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712db29fb062cc54ea47f0acd1350e89
+      internalID: 2030043179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDeath-Sheet 1_15
       rect:
         serializedVersion: 2
         x: 0
@@ -741,14 +455,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b4d31f0db0dc104688689d50b17d020
-      internalID: -871065639
+      spriteID: 57fdc5d66e145494c9e452129a085049
+      internalID: -952977310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_29
+      name: PlayerDeath-Sheet 1_16
       rect:
         serializedVersion: 2
         x: 32
@@ -763,14 +477,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c640f0816ee483c4283e540ed44c2a0f
-      internalID: -1858458531
+      spriteID: 47a7b3cf041ed6e4cad03b5081a77b67
+      internalID: -1934014080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_30
+      name: PlayerDeath-Sheet 1_17
       rect:
         serializedVersion: 2
         x: 64
@@ -785,14 +499,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b2be11fd67c0df04ab9b63ba133315fc
-      internalID: 1801437826
+      spriteID: 40f5a7964d00eef4a94ca3118d9c49a7
+      internalID: -211083670
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerWalk-Sheet_31
+      name: PlayerDeath-Sheet 1_18
       rect:
         serializedVersion: 2
         x: 96
@@ -807,8 +521,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2161979fcd3511343ab70081806c1ddf
-      internalID: 604529905
+      spriteID: b155450fad64dfd4f8c0ae0ba26656d9
+      internalID: 1863282140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDeath-Sheet 1_19
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23948b79f8ba79f47bfa6aee7a46fe28
+      internalID: -1493587623
       vertices: []
       indices: 
       edges: []
@@ -817,7 +553,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 0e3a24f50b6c8ee4db1a55fad1729e46
+    spriteID: 3df59c59dbe3b464582f7d8de0d92ca3
     internalID: 0
     vertices: []
     indices: 
@@ -827,40 +563,28 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":4.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      PlayerWalk-Sheet_0: 252787635
-      PlayerWalk-Sheet_1: -1696225563
-      PlayerWalk-Sheet_10: -977539384
-      PlayerWalk-Sheet_11: -1682181392
-      PlayerWalk-Sheet_12: 573909448
-      PlayerWalk-Sheet_13: 348617507
-      PlayerWalk-Sheet_14: 1233756171
-      PlayerWalk-Sheet_15: 686875465
-      PlayerWalk-Sheet_16: -2035217014
-      PlayerWalk-Sheet_17: 1448301557
-      PlayerWalk-Sheet_18: 1015806630
-      PlayerWalk-Sheet_19: 1758156246
-      PlayerWalk-Sheet_2: -1264212147
-      PlayerWalk-Sheet_20: 1518345229
-      PlayerWalk-Sheet_21: 519905942
-      PlayerWalk-Sheet_22: -414612722
-      PlayerWalk-Sheet_23: -1840673359
-      PlayerWalk-Sheet_24: 1200012530
-      PlayerWalk-Sheet_25: -1534586697
-      PlayerWalk-Sheet_26: 1203696996
-      PlayerWalk-Sheet_27: 1427010743
-      PlayerWalk-Sheet_28: -871065639
-      PlayerWalk-Sheet_29: -1858458531
-      PlayerWalk-Sheet_3: -906322456
-      PlayerWalk-Sheet_30: 1801437826
-      PlayerWalk-Sheet_31: 604529905
-      PlayerWalk-Sheet_4: 1432645988
-      PlayerWalk-Sheet_5: 1178621120
-      PlayerWalk-Sheet_6: 1917874774
-      PlayerWalk-Sheet_7: -517727268
-      PlayerWalk-Sheet_8: -1140217171
-      PlayerWalk-Sheet_9: 869891599
+      PlayerDeath-Sheet 1_0: -747519981
+      PlayerDeath-Sheet 1_1: -1699220403
+      PlayerDeath-Sheet 1_10: -1439142145
+      PlayerDeath-Sheet 1_11: 1442130163
+      PlayerDeath-Sheet 1_12: -2135831794
+      PlayerDeath-Sheet 1_13: 1847494486
+      PlayerDeath-Sheet 1_14: 2030043179
+      PlayerDeath-Sheet 1_15: -952977310
+      PlayerDeath-Sheet 1_16: -1934014080
+      PlayerDeath-Sheet 1_17: -211083670
+      PlayerDeath-Sheet 1_18: 1863282140
+      PlayerDeath-Sheet 1_19: -1493587623
+      PlayerDeath-Sheet 1_2: 1311642986
+      PlayerDeath-Sheet 1_3: -1824319230
+      PlayerDeath-Sheet 1_4: -446787393
+      PlayerDeath-Sheet 1_5: -1673721475
+      PlayerDeath-Sheet 1_6: -1820352455
+      PlayerDeath-Sheet 1_7: -224526485
+      PlayerDeath-Sheet 1_8: 1176601155
+      PlayerDeath-Sheet 1_9: 733748309
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

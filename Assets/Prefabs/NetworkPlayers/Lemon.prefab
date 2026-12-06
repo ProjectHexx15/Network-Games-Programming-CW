@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2035217014, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
+  m_Sprite: {fileID: 83093731, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,25 +105,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteAnimation
   upAnimationSprites:
-  - {fileID: 1518345229, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 519905942, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: -414612722, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: -1840673359, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
+  - {fileID: -1065105551, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 488158140, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 96179961, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 617161471, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   downAnimationSprites:
-  - {fileID: -2035217014, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 1448301557, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 1015806630, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 1758156246, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
+  - {fileID: -1405950668, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 130627774, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1405950668, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 1126014910, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   leftAnimationSprites:
-  - {fileID: 1200012530, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: -1534586697, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 1203696996, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 1427010743, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
+  - {fileID: -1756592351, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1308322641, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1756592351, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 1441762622, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   rightAnimationSprites:
-  - {fileID: -871065639, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: -1858458531, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 1801437826, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  - {fileID: 604529905, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
+  - {fileID: 2096712523, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1643538620, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 2096712523, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1643538620, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   frameRate: 0.1
 --- !u!1 &6760205535776899834
 GameObject:
@@ -299,16 +299,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
   movementController: {fileID: 552017163052308118}
   spriteRenderer: {fileID: 7190072691758606434}
-  idleUp: {fileID: 1518345229, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  idleDown: {fileID: -2035217014, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  idleLeft: {fileID: 1200012530, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
-  idleRight: {fileID: -871065639, guid: 253e95f3ed4970e4692f36c8b0f8a3ac, type: 3}
+  idleUp: {fileID: 96179961, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  idleDown: {fileID: -1405950668, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  idleLeft: {fileID: -1756592351, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  idleRight: {fileID: 2096712523, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   deathSprites:
-  - {fileID: -1015960112, guid: 9f1702928ad89cb43a378d66252eed8e, type: 3}
-  - {fileID: 653054388, guid: 9f1702928ad89cb43a378d66252eed8e, type: 3}
-  - {fileID: -1556945669, guid: 9f1702928ad89cb43a378d66252eed8e, type: 3}
-  - {fileID: -1621393162, guid: 9f1702928ad89cb43a378d66252eed8e, type: 3}
-  - {fileID: -1274663165, guid: 9f1702928ad89cb43a378d66252eed8e, type: 3}
+  - {fileID: -952977310, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: -1934014080, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: -211083670, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: 1863282140, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: -1493587623, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
   spriteAnimation: {fileID: 1687737784785561963}
 --- !u!114 &6516833000912112766
 MonoBehaviour:
