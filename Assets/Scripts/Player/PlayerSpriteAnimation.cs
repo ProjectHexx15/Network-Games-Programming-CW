@@ -9,10 +9,9 @@ public class PlayerSpriteAnimation : MonoBehaviour
     [SerializeField] private Sprite[] leftAnimationSprites;
     [SerializeField] private Sprite[] rightAnimationSprites;
 
-    private Animation currentAnimation;
-    private FacingDirection currentFacingDirection;
-
     [SerializeField] private float frameRate = 0.1f;
+
+    private FacingDirection currentFacingDirection;
 
     private float timer;
     private int currentFrame;
@@ -39,35 +38,19 @@ public class PlayerSpriteAnimation : MonoBehaviour
         if(timer >= frameRate)
         {
             timer = 0;
+
+            Sprite[] frames = GetDirectionFrames(currentFacingDirection);
+
+            if (frames == null || frames.Length == 0)
+            {
+                return;
+            }
+
             currentFrame++;
+            currentFrame %= frames.Length;
 
-            Sprite[] frames = null;
-
-            switch (currentFacingDirection)
-            {
-                case FacingDirection.Up:
-                    frames = upAnimationSprites;
-                    break;
-
-                case FacingDirection.Down:
-                    frames = downAnimationSprites;
-                    break;
-
-                case FacingDirection.Left:
-                    frames = leftAnimationSprites;
-                    break;
-
-                case FacingDirection.Right:
-                    frames = rightAnimationSprites;
-                    break;
-            }
-            if (frames != null && frames.Length > 0)
-            {
-                currentFrame %= frames.Length;
-                spriteRenderer.sprite = frames[currentFrame];
-            }
+            spriteRenderer.sprite = frames[currentFrame];
         }
-
     }
 
     public void Play(FacingDirection direction)
@@ -78,28 +61,13 @@ public class PlayerSpriteAnimation : MonoBehaviour
         }
 
         currentFacingDirection = direction;
+
+        currentFrame = 0;
+        timer = 0f;
+
         isPlaying = true;
 
-        Sprite[] frames = GetDirectionFrames(currentFacingDirection);
-
-        switch (currentFacingDirection)
-        {
-            case FacingDirection.Up:
-                frames = upAnimationSprites;
-                break;
-
-            case FacingDirection.Down:
-                frames = downAnimationSprites;
-                break;
-
-            case FacingDirection.Left:
-                frames = leftAnimationSprites;
-                break;
-
-            case FacingDirection.Right:
-                frames = rightAnimationSprites;
-                break;
-        }
+        Sprite[] frames = GetDirectionFrames(direction);
 
         if(frames != null && frames.Length > 0)
         {

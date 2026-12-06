@@ -1,62 +1,69 @@
 using UnityEngine;
-using System.Collections;
-using UnityEngine.InputSystem;
+using Unity.Netcode;
 
-public class BombController : MonoBehaviour
+public class BombController : NetworkBehaviour
 {
     [SerializeField] private GameObject bombPrefab;
-    [SerializeField] private GameObject explosionPrefab;
-
-    public InputAction placeBombAction;
 
     private PlayerStats stats;
 
-    private int activeBombs;
+    private Collider2D playerCollider;
 
+    private NetworkVariable<int> activeBombs =  new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
-    private void OnEnable()
+    public void TryPlaceBomb()
     {
-        placeBombAction.Enable();
-    }
-
-    private void OnDisable()
-    {
-        placeBombAction.Disable();
-    }
-
-    private void Update()
-    {
-        if (activeBombs < stats.BombAmount && placeBombAction.WasPressedThisFrame())
+        if(!IsOwner)
         {
-            PlaceBomb();
+            return;
         }
+
+        if(activeBombs.Value >= stats.BombAmount)
+        {
+            return;
+        }
+
+        PlaceBombServerRpc();
     }
 
-
-    private void PlaceBomb()
+    [ServerRpc]
+    private void PlaceBombServerRpc()
     {
-        Vector2 position = transform.position;
+        if(activeBombs.Value >= stats.BombAmount)
+        {
+            return;
+        }
 
-        position.x = Mathf.Round(position.x);
-        position.y = Mathf.Round(position.y);
+        Vector2 position = new Vector2(Mathf.Round(transform.position.x), Mathf.Round(transform.position.y));
 
         GameObject bombObject = Instantiate(bombPrefab, position, Quaternion.identity);
+
         Bomb bomb = bombObject.GetComponent<Bomb>();
 
-        bomb.Initialize(this, stats.BlastRadius);
-        
-        activeBombs++;
+        if(bomb != null)
+        {
+            bomb.Initialize(this, stats.BlastRadius, playerCollider);
+        }
 
+        NetworkObject networkObject = bombObject.GetComponent<NetworkObject>();
+
+        if(networkObject != null)
+        {
+            networkObject.Spawn();
+        }
+
+        activeBombs.Value++;
     }
 
     public void ReturnBomb()
     {
-        activeBombs--;
+        activeBombs.Value = Mathf.Max(0, activeBombs.Value - 1);
     }
 
 }

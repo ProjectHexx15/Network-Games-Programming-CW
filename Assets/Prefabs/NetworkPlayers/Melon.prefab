@@ -136,8 +136,8 @@ GameObject:
   - component: {fileID: 1421760362948081325}
   - component: {fileID: 4061281462548385627}
   - component: {fileID: 3980914231530140018}
-  - component: {fileID: 552017163052308118}
   - component: {fileID: 3135461891090041686}
+  - component: {fileID: 552017163052308118}
   - component: {fileID: 3365801874072974205}
   - component: {fileID: 1068504905306698406}
   - component: {fileID: 6516833000912112766}
@@ -232,19 +232,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.22}
   m_Radius: 0.49
---- !u!114 &552017163052308118
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6760205535776899834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9e2e8ee47a26e745abaec3e4d68be65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovementController
-  speed: 5
 --- !u!114 &3135461891090041686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,6 +259,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &552017163052308118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760205535776899834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9e2e8ee47a26e745abaec3e4d68be65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementController
+  speed: 5
 --- !u!114 &3365801874072974205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -421,7 +421,7 @@ MonoBehaviour:
   RotationMaxInterpolationTime: 0.1
   ScaleLerpSmoothing: 1
   ScaleMaxInterpolationTime: 0.1
-  AuthorityMode: 0
+  AuthorityMode: 1
   TickSyncChildren: 0
   UseUnreliableDeltas: 0
   SyncPositionX: 1

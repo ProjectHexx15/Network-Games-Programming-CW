@@ -7,11 +7,14 @@ using Unity.Netcode;
 public class PlayerInputHandler : NetworkBehaviour
 {
     private PlayerInput playerInput;
+
     private MovementController movementController;
+    private BombController bombController;
 
     private void Awake()
     {
         movementController = GetComponent<MovementController>();
+        bombController = GetComponent<BombController>();
 
         playerInput = new PlayerInput();
     }
@@ -20,6 +23,8 @@ public class PlayerInputHandler : NetworkBehaviour
     {
         playerInput.Player.Move.performed += OnMove;
         playerInput.Player.Move.canceled += OnMoveCanceled;
+
+        playerInput.Player.PlaceBomb.performed += OnPlaceBomb;
 
         playerInput.Player.Enable();
     }
@@ -30,38 +35,44 @@ public class PlayerInputHandler : NetworkBehaviour
 
         playerInput.Player.Move.performed -= OnMove;
         playerInput.Player.Move.canceled -= OnMoveCanceled;
+
+        playerInput.Player.PlaceBomb.performed -= OnPlaceBomb;
     }
 
-    private void OnMoveServerAuth(InputAciton.CallbackContext ctx)
+    public override void OnNetworkSpawn()
     {
-        Vector2 input = ctx.ReadValue<Vector2>();
-
-        Vector2 direction = Vector2.zero;
+        if (!IsOwner)
+        {
+            enabled = false;
+        }
     }
 
     private void OnMove(InputAction.CallbackContext ctx)
     {
-        if(!IsOwner) return;
-
         Vector2 input = ctx.ReadValue<Vector2>();
-
         Vector2 direction = Vector2.zero;
 
         if (Mathf.Abs(input.x) > Mathf.Abs(input.y))
         {
             direction = new Vector2(Mathf.Sign(input.x), 0);
         }
-        else
+        else if (input != Vector2.zero)
         {
             direction = new Vector2(0, Mathf.Sign(input.y));
         }
 
         movementController.SetInput(direction);
+
     }
 
     private void OnMoveCanceled(InputAction.CallbackContext ctx)
     {
         movementController.SetInput(Vector2.zero);
+    }
+
+    private void OnPlaceBomb(InputAction.CallbackContext ctx)
+    {
+        bombController.TryPlaceBomb();
     }
 
 

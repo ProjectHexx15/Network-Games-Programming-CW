@@ -1,7 +1,11 @@
 using UnityEngine;
+using Unity.Netcode;
+using System.Collections;
 
-public class ExplosionManager : MonoBehaviour
+public class ExplosionManager : NetworkBehaviour
 {
+    public static ExplosionManager Instance { get; private set; }
+
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private float explosionDuration = 0.5f;
     [SerializeField] private LayerMask explosionLayerMask;
@@ -10,11 +14,18 @@ public class ExplosionManager : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         stageManager = FindFirstObjectByType<StageManager>();
     }
 
     public void CreateExplosion(Vector2 center, int radius)
     {
+        if(!IsServer)
+        {
+            return;
+        }
+
+
         CreatePiece(center, ExplosionState.Start, ExplosionDirection.Center);
 
         Explode(center, Vector2.up, radius);
@@ -51,10 +62,6 @@ public class ExplosionManager : MonoBehaviour
                     continue;
                 }
 
-                IDamageable damageable = hit.GetComponent<IDamageable>();
-
-                damageable?.TakeDamage(1);
-
                 IDestructible destructible = hit.GetComponent<IDestructible>();
 
                 destructible?.DestroyObject();
@@ -78,16 +85,38 @@ public class ExplosionManager : MonoBehaviour
 
     private void CreatePiece(Vector2 position, ExplosionState state, ExplosionDirection direction)
     {
+        if(!IsServer)
+        {
+            return;
+        }
+
         GameObject piece = Instantiate(explosionPrefab, position, Quaternion.identity);
 
         ExplosionController controller = piece.GetComponent<ExplosionController>();
 
-        if (controller != null)
+        if(controller != null)
         {
             controller.Initialize(state, direction);
         }
 
-        Destroy(piece, explosionDuration);
+        NetworkObject networkObject = piece.GetComponent<NetworkObject>();
+
+        if(networkObject != null)
+        {
+            networkObject.Spawn();
+
+            StartCoroutine(DestroyExplosion(networkObject));
+        }
+    }
+
+    private IEnumerator DestroyExplosion(NetworkObject obj)
+    {
+        yield return new WaitForSeconds(explosionDuration);
+
+        if(obj != null && obj.IsSpawned)
+        {
+            obj.Despawn(true);
+        }
     }
 
     private ExplosionDirection GetDirection(Vector2 direction)

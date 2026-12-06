@@ -54,7 +54,8 @@ public class PlayerDeath : MonoBehaviour
 
     private void DisablePlayer()
     {
-        GetComponent<MovementController>().enabled = false;
+        MovementController movement = GetComponent<MovementController>();
+
         GetComponent<PlayerInputHandler>().enabled = false;
         GetComponent<BombController>().enabled = false;
 
@@ -63,6 +64,11 @@ public class PlayerDeath : MonoBehaviour
         if (collider != null)
         {
             collider.enabled = false;
+        }
+
+        if (movement != null)
+        {
+            movement.SetInput(Vector2.zero);
         }
     }
 

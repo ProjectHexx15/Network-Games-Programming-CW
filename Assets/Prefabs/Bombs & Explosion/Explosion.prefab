@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8087997675971576996}
   - component: {fileID: 1297482970939204622}
+  - component: {fileID: -6805744597594415966}
   - component: {fileID: 4710407256488142492}
   - component: {fileID: 6011772326580950245}
   - component: {fileID: -1023378922441990486}
@@ -82,6 +83,33 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.25, y: 0.25}
   m_EdgeRadius: 0
+--- !u!114 &-6805744597594415966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484031657919509294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1141457553
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &4710407256488142492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94,6 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c21d3c83ea649ad468949539346634a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
+  ShowTopMostFoldoutHeaderGroup: 1
   spriteController: {fileID: 6011772326580950245}
 --- !u!114 &6011772326580950245
 MonoBehaviour:
@@ -120,6 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b92e19776deaed949b95adbaac5c739d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosionDamage
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &6672759505107872675
 GameObject:
   m_ObjectHideFlags: 0
