@@ -5,9 +5,19 @@ using UnityEngine.Tilemaps;
 public class StageManager : MonoBehaviour
 {
     [SerializeField] private Tilemap destructibleTilemap;
+    [SerializeField] private Tilemap indestructibleTilemap;
+
     [SerializeField] private DestructibleObjectData[] objectTypes;
 
     [SerializeField] private TileBreakEffect breakEffectPrefab;
+
+    public bool HasIndestructibleTile(Vector3 worldPosition)
+    {
+        Vector3Int cell = indestructibleTilemap.WorldToCell(worldPosition);
+
+        return indestructibleTilemap.GetTile(cell) != null;
+    }
+
 
     public bool TryDestroyTile(Vector3 worldPosition)
     {
@@ -49,7 +59,7 @@ public class StageManager : MonoBehaviour
 
     private void SpawnDrop(DestructibleObjectData data, Vector3 position)
     {
-        if(data.PosibleDrops.Length == 0)
+        if(data.PosibleDrops == null || data.PosibleDrops.Length == 0)
         {
             return;
         }

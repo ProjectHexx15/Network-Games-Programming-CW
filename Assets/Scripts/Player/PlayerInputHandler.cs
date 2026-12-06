@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
-// handles the input recived from player devices, so anyone can play online regarldess of control type
+// handles the input received from player devices, so anyone can play online regardless of control type
 
-public class PlayerInputHandler : MonoBehaviour
+public class PlayerInputHandler : NetworkBehaviour
 {
     private PlayerInput playerInput;
     private MovementController movementController;
@@ -33,6 +34,9 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void OnMove(InputAction.CallbackContext ctx)
     {
+ 
+        if(!IsOwner) return;
+
         Vector2 input = ctx.ReadValue<Vector2>();
 
         Vector2 direction = Vector2.zero;

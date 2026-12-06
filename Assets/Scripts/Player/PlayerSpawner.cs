@@ -17,6 +17,7 @@ public class PlayerSpawner : MonoBehaviour
 
     private void SpawnPlayers()
     {
+        /*
         playerInstance = Instantiate(playerPrefab, spawnPoints[0].transform.position, Quaternion.identity);
 
         playerInstance.name = "Player 1";
@@ -29,5 +30,7 @@ public class PlayerSpawner : MonoBehaviour
         {
             playerIdentity.Initialize(1);
         }
+        */
+
     }
 }

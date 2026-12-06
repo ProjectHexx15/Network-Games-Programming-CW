@@ -11,7 +11,7 @@ public class BombController : MonoBehaviour
 
     private PlayerStats stats;
 
-    private int bombsRemaining;
+    private int activeBombs;
 
 
     private void Awake()
@@ -21,7 +21,6 @@ public class BombController : MonoBehaviour
 
     private void OnEnable()
     {
-        bombsRemaining = stats.BombAmount;
         placeBombAction.Enable();
     }
 
@@ -32,7 +31,7 @@ public class BombController : MonoBehaviour
 
     private void Update()
     {
-        if (bombsRemaining > 0 && placeBombAction.WasPressedThisFrame())
+        if (activeBombs < stats.BombAmount && placeBombAction.WasPressedThisFrame())
         {
             PlaceBomb();
         }
@@ -51,13 +50,13 @@ public class BombController : MonoBehaviour
 
         bomb.Initialize(this, stats.BlastRadius);
         
-        bombsRemaining--;
+        activeBombs++;
 
     }
 
     public void ReturnBomb()
     {
-        bombsRemaining++;
+        activeBombs--;
     }
 
 }

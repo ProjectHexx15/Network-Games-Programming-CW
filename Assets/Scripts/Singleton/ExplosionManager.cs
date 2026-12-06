@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class ExplosionManager : MonoBehaviour
 {
@@ -13,7 +12,6 @@ public class ExplosionManager : MonoBehaviour
     {
         stageManager = FindFirstObjectByType<StageManager>();
     }
-
 
     public void CreateExplosion(Vector2 center, int radius)
     {
@@ -29,31 +27,51 @@ public class ExplosionManager : MonoBehaviour
     {
         for (int i = 1; i <= length; i++)
         {
-            Vector2 target = start + direction * i;
+            Vector2 target = new Vector2(Mathf.Round(start.x + direction.x * i), Mathf.Round(start.y + direction.y * i));
 
-            if(stageManager != null && stageManager.TryDestroyTile(target))
+            if (stageManager.HasIndestructibleTile(target))
+            {
+                break;
+            }
+
+            if(stageManager.TryDestroyTile(target))
             {
                 CreatePiece(target, ExplosionState.End, GetDirection(direction));
                 break;
             }
 
-            Collider2D hit = Physics2D.OverlapPoint(target, explosionLayerMask);
+            Collider2D[] hits = Physics2D.OverlapPointAll(target, explosionLayerMask);
 
-            if(hit != null)
+            bool blocked = false;
+
+            foreach (Collider2D hit in hits)
             {
+                if (hit == null)
+                {
+                    continue;
+                }
+
                 IDamageable damageable = hit.GetComponent<IDamageable>();
+
                 damageable?.TakeDamage(1);
 
                 IDestructible destructible = hit.GetComponent<IDestructible>();
+
                 destructible?.DestroyObject();
 
-                if(hit.CompareTag("Indestructible"))
+                if (hit.gameObject.layer == LayerMask.NameToLayer("Indestructible"))
                 {
-                    break;
+                    blocked = true;
                 }
             }
 
+            if (blocked)
+            {
+                break;
+            }
+
             ExplosionState state = (i == length) ? ExplosionState.End : ExplosionState.Middle;
+
             CreatePiece(target, state, GetDirection(direction));
         }
     }
@@ -62,7 +80,12 @@ public class ExplosionManager : MonoBehaviour
     {
         GameObject piece = Instantiate(explosionPrefab, position, Quaternion.identity);
 
-        piece.GetComponent<ExplosionController>().Initialize(state, direction);
+        ExplosionController controller = piece.GetComponent<ExplosionController>();
+
+        if (controller != null)
+        {
+            controller.Initialize(state, direction);
+        }
 
         Destroy(piece, explosionDuration);
     }
@@ -87,4 +110,3 @@ public class ExplosionManager : MonoBehaviour
         return ExplosionDirection.Right;
     }
 }
-

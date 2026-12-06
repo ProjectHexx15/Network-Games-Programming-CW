@@ -7,6 +7,8 @@ public class BombCount : PowerUp
     protected override void Apply(PlayerStats stats)
     {
         stats.AddBomb(bombIncrease);
+        Debug.Log(
+    $"Bomb Amount: {stats.BombAmount}");
     }
 
 }
