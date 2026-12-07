@@ -23,8 +23,6 @@ public class RespawnController : MonoBehaviour
 
     public IEnumerator RespawnRoutine()
     {
-        DisablePlayer();
-
         yield return new WaitForSeconds(respawnDelay);
 
         Vector3 spawnPosition = SpawnManager.Instance.GetSpawnPosition(gameObject);

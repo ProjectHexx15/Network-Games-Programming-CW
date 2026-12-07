@@ -1,24 +1,41 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class PlayerLives : MonoBehaviour, IDamageable
+public class PlayerLives : NetworkBehaviour, IDamageable
 {
-    [SerializeField] private int lives = 3;
+    [SerializeField] private int startingLives = 3;
+
+    public NetworkVariable<int> Lives = new(3, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private PlayerDeath playerDeath;
-    private RespawnController respawnController;
 
     private void Awake()
     {
         playerDeath = GetComponent<PlayerDeath>();
-        respawnController = GetComponent<RespawnController>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        if(IsServer)
+        {
+            Lives.Value = startingLives;
+        }
+
+        GameManager.Instance?.RegisterPlayer(this);
     }
 
     public void TakeDamage(int amount)
     {
-        lives -= amount;
-
-        if (lives <= 0)
+        if(!IsServer)
         {
+            return;
+        }
+
+        Lives.Value -= amount;
+
+        if (Lives.Value <= 0)
+        {
+            GameManager.Instance?.PlayerEliminated(this);
             playerDeath.Die(true);
         }
         else
