@@ -35,7 +35,12 @@ public class LobbyUI : MonoBehaviour
 
     private void RefreshPlayerList()
     {
-        int connectedPlayers = NetworkManager.Singleton.ConnectedClientsList.Count;
+        if (LobbyManager.Instance == null)
+        {
+            return;
+        }
+
+        int connectedPlayers = LobbyManager.Instance.Players.Count;
 
         while (entries.Count < connectedPlayers)
         {
@@ -53,14 +58,16 @@ public class LobbyUI : MonoBehaviour
             }
 
             entries[i].gameObject.SetActive(true);
-            entries[i].SetData($"Player {i + 1}", false);
+            LobbyPlayerData data = LobbyManager.Instance.Players[i];
+            entries[i].SetData($"Player {i + 1}", data.Ready);
         }
     }
 
     private void ToggleReady()
     {
         ready = !ready;
-        Debug.Log($"Readu: {ready}");
+
+        LobbyManager.Instance.SetReadyServerRpc(ready);
     }
 
     private void OpenCharacterSelect()
