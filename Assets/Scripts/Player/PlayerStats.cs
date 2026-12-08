@@ -1,28 +1,55 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStats : NetworkBehaviour
 {
-    [SerializeField] private int bombAmount = 1;
-    [SerializeField] private int blastRadius = 2;
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private int startingBombAmount = 1;
+    [SerializeField] private int startingBlastRadius = 2;
+    [SerializeField] private float startingMoveSpeed = 5f;
 
-    public int BombAmount => bombAmount;
-    public int BlastRadius => blastRadius;
-    public float MoveSpeed => moveSpeed;
+    public NetworkVariable<int> BombAmount = new(1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> BlastRadius = new(2, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> MoveSpeed = new(5f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    public override void OnNetworkSpawn()
+    {
+        if (!IsServer)
+        {
+            return;
+        }
+
+        BombAmount.Value = startingBombAmount;
+        BlastRadius.Value = startingBlastRadius;
+        MoveSpeed.Value = startingMoveSpeed;
+    }
 
     public void AddBomb(int amount)
     {
-        bombAmount = Mathf.Min(bombAmount + amount, 10);
+        if (!IsServer)
+        {
+            return;
+        }
+
+        BombAmount.Value = Mathf.Min(BombAmount.Value + amount, 10);
     }
 
     public void AddBlastRadius(int amount)
     {
-        blastRadius = Mathf.Min(blastRadius + amount, 10);
+        if (!IsServer)
+        {
+            return;
+        }
+
+        BlastRadius.Value = Mathf.Min(BlastRadius.Value + amount, 10);
     }
 
     public void AddSpeed(float amount)
     {
-        moveSpeed = Mathf.Min(moveSpeed + amount, 10f);
-    }
+        if (!IsServer)
+        {
+            return;
+        }
 
+        MoveSpeed.Value = Mathf.Min(MoveSpeed.Value + amount, 10f);
+    }
 }

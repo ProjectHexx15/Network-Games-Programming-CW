@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a666602e5335c24fb6d5cdcacb53bb5, type: 3}
+  m_Name: Lemon
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: Lemon
+  Portrait: {fileID: 1531287338, guid: 728bd3379c63f734880a565cef87f319, type: 3}
+  CharacterPrefab: {fileID: 6760205535776899834, guid: 8ef42459a6f3c2e4b9d36e8d49a39a66, type: 3}
+  IdleUp: {fileID: 96179961, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  IdleDown: {fileID: 83093731, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  IdleLeft: {fileID: -1756592351, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  IdleRight: {fileID: 2096712523, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  WalkUp:
+  - {fileID: 96179961, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 488158140, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 96179961, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 617161471, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  WalkDown:
+  - {fileID: -1405950668, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 130627774, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1405950668, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 1126014910, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  WalkLeft:
+  - {fileID: -1756592351, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1308322641, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1756592351, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1308322641, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  WalkRight:
+  - {fileID: 2096712523, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1643538620, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: 2096712523, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  - {fileID: -1643538620, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
+  DeathSprites:
+  - {fileID: -952977310, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: -1934014080, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: -211083670, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: 1863282140, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
+  - {fileID: -1493587623, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}

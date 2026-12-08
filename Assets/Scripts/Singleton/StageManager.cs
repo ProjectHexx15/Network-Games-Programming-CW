@@ -1,8 +1,9 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Tilemaps;
+using Unity.Netcode;
 
-public class StageManager : MonoBehaviour
+public class StageManager : NetworkBehaviour
 {
     [SerializeField] private Tilemap destructibleTilemap;
     [SerializeField] private Tilemap indestructibleTilemap;
@@ -21,6 +22,12 @@ public class StageManager : MonoBehaviour
 
     public bool TryDestroyTile(Vector3 worldPosition)
     {
+
+        if(!IsServer)
+        {
+            return false;
+        }
+
         Vector3Int cell = destructibleTilemap.WorldToCell(worldPosition);
         TileBase tile = destructibleTilemap.GetTile(cell);
 
@@ -46,7 +53,9 @@ public class StageManager : MonoBehaviour
     {
         Vector3 center = destructibleTilemap.GetCellCenterWorld(cell);
 
-        destructibleTilemap.SetTile(cell, null);
+        RemoveTile(cell);
+
+        DestroyTileClientRpc(cell.x, cell.y, cell.z);
 
         TileBreakEffect breakEffect = Instantiate(breakEffectPrefab, center, Quaternion.identity);
 
@@ -56,6 +65,25 @@ public class StageManager : MonoBehaviour
 
         SpawnDrop(data, center);
     }
+
+    private void RemoveTile(Vector3Int cell)
+    {
+        destructibleTilemap.SetTile(cell, null);
+    }
+
+    [ClientRpc]
+    private void DestroyTileClientRpc(int x, int y, int z)
+    {
+        if (IsServer)
+        {
+            return;
+        }
+
+        Vector3Int cell = new Vector3Int(x, y, z);
+
+        RemoveTile(cell);
+    }
+
 
     private void SpawnDrop(DestructibleObjectData data, Vector3 position)
     {
@@ -71,7 +99,14 @@ public class StageManager : MonoBehaviour
 
         int index = Random.Range(0, data.PosibleDrops.Length);
 
-        Instantiate(data.PosibleDrops[index], position, Quaternion.identity);
+        GameObject item = Instantiate(data.PosibleDrops[index], position, Quaternion.identity);
+
+        NetworkObject networkObject = item.GetComponent<NetworkObject>();
+
+        if(networkObject != null)
+        {
+            networkObject.Spawn();
+        }
     }   
 
     private DestructibleObjectData GetObjectData(TileBase tile)

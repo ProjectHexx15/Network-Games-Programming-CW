@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using Unity.Netcode;
 
 public class RespawnController : MonoBehaviour
 {
@@ -25,7 +26,9 @@ public class RespawnController : MonoBehaviour
     {
         yield return new WaitForSeconds(respawnDelay);
 
-        Vector3 spawnPosition = SpawnManager.Instance.GetSpawnPosition(gameObject);
+        NetworkObject networkObject = GetComponent<NetworkObject>();
+
+        Vector3 spawnPosition = SpawnManager.Instance.GetSpawnPosition(networkObject.OwnerClientId);
 
         transform.position = spawnPosition;
 
@@ -48,15 +51,6 @@ public class RespawnController : MonoBehaviour
 
             playerSpriteRenderer.enabled = true;
         }
-    }
-
-    private void DisablePlayer()
-    {
-        GetComponent<MovementController>().enabled = false;
-        GetComponent<BombController>().enabled = false;
-
-        playerSpriteRenderer.enabled = false;
-        playerCollider.enabled = false;
     }
 
     private void EnablePlayer()

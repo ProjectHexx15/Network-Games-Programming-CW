@@ -24,7 +24,7 @@ public class LobbyManager : NetworkBehaviour
 
             if(Players.Count == 0)
             {
-                Players.Add(new LobbyPlayerData(NetworkManager.Singleton.LocalClientId, false));
+                Players.Add(new LobbyPlayerData(NetworkManager.Singleton.LocalClientId, false, 0));
             }
 
             NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
@@ -54,7 +54,7 @@ public class LobbyManager : NetworkBehaviour
             }
         }
 
-        Players.Add(new LobbyPlayerData(clientId, false));
+        Players.Add(new LobbyPlayerData(clientId, false, 0));
     }
 
     private void OnClientDisconnected(ulong clientId)
@@ -83,6 +83,30 @@ public class LobbyManager : NetworkBehaviour
                 player.Ready = ready;
 
                 Players[i] = player;
+
+                break;
+            }
+        }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void SetCharacterServerRpc(int characterId, ServerRpcParams rpcParams = default)
+    {
+        ulong clientId = rpcParams.Receive.SenderClientId;
+
+        for (int i = 0; i < Players.Count; i++)
+        {
+            if (Players[i].ClientId == clientId)
+            {
+                LobbyPlayerData player = Players[i];
+
+                player.CharacterId = characterId;
+
+                Players[i] = player;
+
+                Debug.Log(
+       $"Client {clientId} selected character {characterId}");
+
 
                 break;
             }

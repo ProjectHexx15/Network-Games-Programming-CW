@@ -3,8 +3,6 @@ using System.Collections;
 
 public class PlayerDeath : MonoBehaviour
 {
-    private Animator animator;
-
     private RespawnController respawnController;
 
     [SerializeField] private PlayerAnimationController animationController;
@@ -26,6 +24,7 @@ public class PlayerDeath : MonoBehaviour
         {
             return;
         }
+        AudioManager.Instance?.PlayDeath();
 
         StartCoroutine(DeathRoutine(permanentDeath));
     }

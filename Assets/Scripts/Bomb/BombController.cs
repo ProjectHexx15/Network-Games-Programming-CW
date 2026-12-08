@@ -24,7 +24,7 @@ public class BombController : NetworkBehaviour
             return;
         }
 
-        if(activeBombs.Value >= stats.BombAmount)
+        if(activeBombs.Value >= stats.BombAmount.Value)
         {
             return;
         }
@@ -35,7 +35,7 @@ public class BombController : NetworkBehaviour
     [ServerRpc]
     private void PlaceBombServerRpc()
     {
-        if(activeBombs.Value >= stats.BombAmount)
+        if(activeBombs.Value >= stats.BombAmount.Value)
         {
             return;
         }
@@ -48,7 +48,7 @@ public class BombController : NetworkBehaviour
 
         if(bomb != null)
         {
-            bomb.Initialize(this, stats.BlastRadius, playerCollider);
+            bomb.Initialize(this, stats.BlastRadius.Value, playerCollider);
         }
 
         NetworkObject networkObject = bombObject.GetComponent<NetworkObject>();

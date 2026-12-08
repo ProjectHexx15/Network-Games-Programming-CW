@@ -104,4 +104,15 @@ public class PlayerSpriteAnimation : MonoBehaviour
         }
     }
 
+    public void SetCharacter(CharacterData character)
+    {
+        upAnimationSprites = character.WalkUp;
+
+        downAnimationSprites = character.WalkDown;
+
+        leftAnimationSprites = character.WalkLeft;
+
+        rightAnimationSprites = character.WalkRight;
+    }
+
 }

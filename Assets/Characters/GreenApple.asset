@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a666602e5335c24fb6d5cdcacb53bb5, type: 3}
+  m_Name: GreenApple
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: Green Apple
+  Portrait: {fileID: 866052344, guid: 728bd3379c63f734880a565cef87f319, type: 3}
+  CharacterPrefab: {fileID: 6760205535776899834, guid: 7b770f1c19af822428b8283153e288ad, type: 3}
+  IdleUp: {fileID: -350011319, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  IdleDown: {fileID: -695155701, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  IdleLeft: {fileID: 779018474, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  IdleRight: {fileID: -1400974644, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  WalkUp:
+  - {fileID: -350011319, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -2087037472, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -350011319, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -234046203, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  WalkDown:
+  - {fileID: -695155701, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -751670603, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -695155701, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -1518813031, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  WalkLeft:
+  - {fileID: 779018474, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -1765612649, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: 779018474, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -1765612649, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  WalkRight:
+  - {fileID: 1386169219, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -1238708793, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: 1386169219, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  - {fileID: -1238708793, guid: 009d5846081aabc46b12007023e71563, type: 3}
+  DeathSprites:
+  - {fileID: -2035155358, guid: e05a2cc4f009ae048b50059e3b8cae71, type: 3}
+  - {fileID: 749069572, guid: e05a2cc4f009ae048b50059e3b8cae71, type: 3}
+  - {fileID: -539934277, guid: e05a2cc4f009ae048b50059e3b8cae71, type: 3}
+  - {fileID: 1441998084, guid: e05a2cc4f009ae048b50059e3b8cae71, type: 3}
+  - {fileID: -327226370, guid: e05a2cc4f009ae048b50059e3b8cae71, type: 3}

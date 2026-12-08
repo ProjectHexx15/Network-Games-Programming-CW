@@ -11,6 +11,8 @@ public class GameManager : NetworkBehaviour
 
     public IReadOnlyList<PlayerLives> Players => players;
 
+    private GameState previousState;
+
     public enum GameState
     {
         Waiting,
@@ -48,7 +50,6 @@ public class GameManager : NetworkBehaviour
             return;
         }
 
-
         switch (State.Value)
         {
             case GameState.Waiting:
@@ -83,11 +84,48 @@ public class GameManager : NetworkBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        if (State.Value == previousState)
+        {
+            return;
+        }
+
+        previousState = State.Value;
+
+        OnStateChanged(State.Value);
+    }
+
+    private void OnStateChanged(GameState newState)
+    {
+        switch (newState)
+        {
+            case GameState.Countdown:
+            case GameState.Playing:
+
+                UIManager.Instance?.ShowHUD();
+                break;
+
+            case GameState.GameOver:
+
+                UIManager.Instance?.ShowWinner();
+                break;
+        }
+
+    }
+
     public void RegisterPlayer(PlayerLives player)
     {
         if(!players.Contains(player))
         {
             players.Add(player);
+
+            NetworkObject networkObject = player.GetComponent<NetworkObject>();
+
+            if (networkObject != null)
+            {
+                SpawnManager.Instance?.AssignSpawnPoint(networkObject.OwnerClientId);
+            }
         }
     }
 
@@ -133,8 +171,53 @@ public class GameManager : NetworkBehaviour
             return;
         }
 
+        AssignCharacters();
+        AudioManager.Instance?.PlayMatchMusic();
+
         CountdownTimer.Value = 3f;
         State.Value = GameState.Countdown;
+    }
+
+    private void AssignCharacters()
+    {
+        if (LobbyManager.Instance == null)
+        {
+            return;
+        }
+
+        foreach (PlayerLives player in players)
+        {
+            if (player == null)
+            {
+                continue;
+            }
+
+            NetworkObject networkObject = player.GetComponent<NetworkObject>();
+
+            if (networkObject == null)
+            {
+                continue;
+            }
+
+            ulong clientId = networkObject.OwnerClientId;
+
+            for (int i = 0; i < LobbyManager.Instance.Players.Count; i++)
+            {
+                LobbyPlayerData lobbyPlayer = LobbyManager.Instance.Players[i];
+
+                if (lobbyPlayer.ClientId == clientId)
+                {
+                    PlayerCharacter character = player.GetComponent<PlayerCharacter>();
+
+                    if (character != null)
+                    {
+                        character.SetCharacter(lobbyPlayer.CharacterId);
+                    }
+
+                    break;
+                }
+            }
+        }
     }
 
 }

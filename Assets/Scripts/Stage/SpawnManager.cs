@@ -1,35 +1,44 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Netcode;
 
 public class SpawnManager : MonoBehaviour
 {
-    public static SpawnManager Instance;
+    public static SpawnManager Instance { get; private set; }
 
     [SerializeField] private SpawnPoint[] spawnPoints;
 
-    private Dictionary<GameObject, int> playerSpawnAssignments = new Dictionary<GameObject, int>();
+    private readonly Dictionary<ulong, int> clientSpawnAssignments = new();
 
     private void Awake()
     {
         Instance = this;
     }
 
-    public void RegisterPlayer(GameObject player, int playerIndex)
+    public void AssignSpawnPoint(ulong clientId)
     {
-        playerSpawnAssignments[player] = playerIndex;
+        if(clientSpawnAssignments.ContainsKey(clientId))
+        {
+            return;
+        }
+
+        int spawnIndex = clientSpawnAssignments.Count % spawnPoints.Length;
+        clientSpawnAssignments.Add(clientId, spawnIndex);
     }
 
-    public Vector3 GetSpawnPosition(GameObject player)
+    public Vector3 GetSpawnPosition(ulong clientId)
     {
-        if (playerSpawnAssignments.TryGetValue(player, out int playerIndex))
+        if(clientSpawnAssignments.TryGetValue(clientId, out int spawnIndex))
         {
-            if (playerIndex >= 0 && playerIndex < spawnPoints.Length)
-            {
-                return spawnPoints[playerIndex].transform.position;
-            }
+            return spawnPoints[spawnIndex].transform.position;
         }
 
         return spawnPoints[0].transform.position;
+    }
+
+    public void RemovePlayer(ulong clientId)
+    {
+        clientSpawnAssignments.Remove(clientId);
     }
 
 }

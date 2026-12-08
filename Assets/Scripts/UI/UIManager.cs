@@ -7,6 +7,8 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private MenuBackgroundController backgroundController;
 
+    [SerializeField] private GameObject backgroundCanvas;
+
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject connectionPanel;
     [SerializeField] private GameObject lobbyPannel;
@@ -23,6 +25,8 @@ public class UIManager : MonoBehaviour
     public void ShowMainMenu()
     {
         HideAll();
+        backgroundCanvas.SetActive(true);
+        backgroundController.gameObject.SetActive(true);
         backgroundController.ShowMainMenu();
         mainMenuPanel.SetActive(true);
     }
@@ -30,6 +34,8 @@ public class UIManager : MonoBehaviour
     public void ShowConnection()
     {
         HideAll();
+        backgroundCanvas.SetActive(true);
+        backgroundController.gameObject.SetActive(true);
         backgroundController.ShowConnection();
         connectionPanel.SetActive(true);
     }
@@ -37,6 +43,8 @@ public class UIManager : MonoBehaviour
     public void ShowLobby()
     {
         HideAll();
+        backgroundCanvas.SetActive(true);
+        backgroundController.gameObject.SetActive(true);
         backgroundController.ShowLobby();
         lobbyPannel.SetActive(true);
     }
@@ -44,20 +52,30 @@ public class UIManager : MonoBehaviour
     public void ShowCharacterSelect()
     {
         HideAll();
+        backgroundCanvas.SetActive(true);
+        backgroundController.gameObject.SetActive(true);
         backgroundController.ShowCharacterSelect();
         characterSelectPanel.SetActive(true);
     }
 
     public void ShowHUD()
     {
-        HideAll();
+        mainMenuPanel.SetActive(false);
+        connectionPanel.SetActive(false);
+        lobbyPannel.SetActive(false);
+        characterSelectPanel.SetActive(false);
+        winnerPannel.SetActive(false);
+        backgroundCanvas.SetActive(false);
         backgroundController.gameObject.SetActive(false);
+
         gameHUDPanel.SetActive(true);
     }
 
     public void ShowWinner()
     {
         HideAll();
+        backgroundCanvas.SetActive(true);
+        backgroundController.gameObject.SetActive(true);
         backgroundController.ShowWinner();
         winnerPannel.SetActive(true);
     }

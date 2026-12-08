@@ -15,11 +15,13 @@ public class MainMenuUI : MonoBehaviour
 
     private void HandlePlayPressed()
     {
+        AudioManager.Instance?.PlayButton();
         UIManager.Instance.ShowConnection();
     }
 
     private void HandleQuitPressed()
     {
+        AudioManager.Instance?.PlayButton();
         Application.Quit();
     }
 

@@ -13,6 +13,8 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] private Transform playerListContainer;
     [SerializeField] private LobbyPlayerDisplay playerEntryPrefab;
 
+    [SerializeField] private CharacterData[] characters;
+
     private readonly List<LobbyPlayerDisplay> entries = new();
 
     private bool ready;
@@ -59,7 +61,20 @@ public class LobbyUI : MonoBehaviour
 
             entries[i].gameObject.SetActive(true);
             LobbyPlayerData data = LobbyManager.Instance.Players[i];
-            entries[i].SetData($"Player {i + 1}", data.Ready);
+
+            string characterName = "????";
+            Sprite portrait = null;
+
+            if (data.CharacterId >= 0 && data.CharacterId < characters.Length)
+            {
+                CharacterData character = characters[data.CharacterId];
+
+                characterName = character.CharacterName;
+
+                portrait = character.Portrait;
+            }
+
+            entries[i].SetData($"Player {i + 1}", portrait, characterName, data.Ready);
         }
     }
 
@@ -72,6 +87,7 @@ public class LobbyUI : MonoBehaviour
 
     private void OpenCharacterSelect()
     {
+        AudioManager.Instance?.PlayButton();
         UIManager.Instance.ShowCharacterSelect();
     }
 
@@ -89,6 +105,7 @@ public class LobbyUI : MonoBehaviour
             }
         }
 
+        AudioManager.Instance?.PlayButton();
         UIManager.Instance.ShowMainMenu();
     }
 
@@ -99,10 +116,9 @@ public class LobbyUI : MonoBehaviour
 
     private void StartGame()
     {
-        UIManager.Instance.ShowHUD();
-
         if(GameManager.Instance != null)
         {
+            AudioManager.Instance?.PlayButton();
             GameManager.Instance.StartMatch();
         }
     }

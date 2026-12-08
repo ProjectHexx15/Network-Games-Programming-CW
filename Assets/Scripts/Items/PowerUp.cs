@@ -1,11 +1,18 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public abstract class PowerUp : MonoBehaviour
+public abstract class PowerUp : NetworkBehaviour
 {
     protected abstract void Apply(PlayerStats stats);
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+
+        if (!IsServer)
+        {
+            return;
+        }
+
         PlayerStats playerStats = collision.GetComponent<PlayerStats>();
 
         if (playerStats == null)
@@ -14,8 +21,9 @@ public abstract class PowerUp : MonoBehaviour
         }
 
         Apply(playerStats);
+        AudioManager.Instance?.PlayPowerup();
 
-        Destroy(gameObject);
+        NetworkObject.Despawn(true);
     }
 
 }

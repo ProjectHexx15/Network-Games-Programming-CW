@@ -146,6 +146,9 @@ GameObject:
   - component: {fileID: -8835191563681050233}
   - component: {fileID: 3145267961592047776}
   - component: {fileID: 6405822593750981993}
+  - component: {fileID: -1686813550309471795}
+  - component: {fileID: 7219842774415900186}
+  - component: {fileID: 1225069543665077870}
   m_Layer: 3
   m_Name: Melon
   m_TagString: Untagged
@@ -271,7 +274,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9e2e8ee47a26e745abaec3e4d68be65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementController
+  ShowTopMostFoldoutHeaderGroup: 1
   speed: 5
+  NetworkFacing:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  NetworkIsMoving:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!114 &3365801874072974205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,8 +311,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fef50df1a205fad4383a0e0a9ad4a4da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
+  ShowTopMostFoldoutHeaderGroup: 1
   movementController: {fileID: 552017163052308118}
   spriteRenderer: {fileID: 7190072691758606434}
+  spriteAnimation: {fileID: 1687737784785561963}
   idleUp: {fileID: 990182712, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   idleDown: {fileID: 1762209118, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
   idleLeft: {fileID: 1446514430, guid: de7a2a54fc3123f4d88a86c4c134fb26, type: 3}
@@ -309,7 +325,6 @@ MonoBehaviour:
   - {fileID: -224526485, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
   - {fileID: 1176601155, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
   - {fileID: 733748309, guid: 54e5e0ff5c696fe46a35e41a10b6a12a, type: 3}
-  spriteAnimation: {fileID: 1687737784785561963}
 --- !u!114 &6516833000912112766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,26 +337,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d398a97cbd831b04399e919e4c77f490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombController
+  ShowTopMostFoldoutHeaderGroup: 1
   bombPrefab: {fileID: 745698910282898170, guid: e5f9d364baeb8b54093ebe3fb81ebb28, type: 3}
-  explosionPrefab: {fileID: 1484031657919509294, guid: 453fd15edf6bdea4b8172e2d3272d6cc, type: 3}
-  placeBombAction:
-    m_Name: Place Bomb
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 23e2a2fe-ad95-4243-98df-ddaf250b2d68
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 70e39df8-34da-4a3a-8bdd-b417bdd1c0dc
-      m_Path: <Keyboard>/space
-      m_Interactions: Press
-      m_Processors: 
-      m_Groups: 
-      m_Action: Place Bomb
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
 --- !u!114 &121270052278800553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,9 +351,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67fd6a2bfc84b964cb6e6747b7365aea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  bombAmount: 1
-  blastRadius: 1
-  moveSpeed: 5
+  ShowTopMostFoldoutHeaderGroup: 1
+  startingBombAmount: 1
+  startingBlastRadius: 2
+  startingMoveSpeed: 5
+  BombAmount:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  BlastRadius:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 2
+  MoveSpeed:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 5
 --- !u!114 &781835238828082456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,7 +382,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 007242dad725a104f8af565058f4181d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLives
-  lives: 3
+  ShowTopMostFoldoutHeaderGroup: 1
+  startingLives: 3
+  Lives:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 3
 --- !u!114 &-8835191563681050233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,3 +462,50 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &-1686813550309471795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760205535776899834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10be4ce6490ff6f449f04cbce36c6dd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+  animationController: {fileID: 0}
+--- !u!114 &7219842774415900186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760205535776899834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99887dfa894aa9346a12d60ccd9650c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAppearance
+  ShowTopMostFoldoutHeaderGroup: 1
+  animationController: {fileID: 1068504905306698406}
+  spriteAnimation: {fileID: 1687737784785561963}
+  playerCharacter: {fileID: 1225069543665077870}
+--- !u!114 &1225069543665077870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760205535776899834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21606802c96ef4141b2ca57cdfa8f33e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacter
+  ShowTopMostFoldoutHeaderGroup: 1
+  CharacterId:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0

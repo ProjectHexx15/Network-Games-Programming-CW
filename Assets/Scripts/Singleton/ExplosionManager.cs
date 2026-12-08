@@ -32,6 +32,8 @@ public class ExplosionManager : NetworkBehaviour
         Explode(center, Vector2.down, radius);
         Explode(center, Vector2.left, radius);
         Explode(center, Vector2.right, radius);
+
+        AudioManager.Instance?.PlayExplosion();
     }
 
     private void Explode(Vector2 start, Vector2 direction, int length)

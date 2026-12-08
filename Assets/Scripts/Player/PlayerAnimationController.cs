@@ -140,4 +140,14 @@ public class PlayerAnimationController : NetworkBehaviour
         }
     }
 
+    public void SetCharacter(CharacterData character)
+    {
+        idleUp = character.IdleUp;
+        idleDown = character.IdleDown;
+        idleLeft = character.IdleLeft;
+        idleRight = character.IdleRight;
+
+        deathSprites = character.DeathSprites;
+    }
+
 }

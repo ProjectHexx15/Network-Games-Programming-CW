@@ -5,8 +5,6 @@ using Unity.Netcode;
 
 public class MovementController : NetworkBehaviour
 {
-    [SerializeField] private float speed = 5f;
-
     private Rigidbody2D rb;
     private PlayerStats stats;
 
@@ -67,7 +65,7 @@ public class MovementController : NetworkBehaviour
             return;
         }
 
-        rb.linearVelocity = MovementInput * stats.MoveSpeed;
+        rb.linearVelocity = MovementInput * stats.MoveSpeed.Value;
     }
 
     private void OnDisable()
