@@ -1,7 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 
-// Controls the movement of the player independantly from where input is recieved
+// Controls the movement of the player, facing direction and synchronises movement state
 
 public class MovementController : NetworkBehaviour
 {

@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+
+// manages the multiplayer lobby, displaying connected players, ready states and character selections.
 
 public class LobbyUI : MonoBehaviour
 {
@@ -14,6 +17,9 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] private LobbyPlayerDisplay playerEntryPrefab;
 
     [SerializeField] private CharacterData[] characters;
+
+    [SerializeField] private TMP_Text relayCodeText;
+    [SerializeField] private Button copyCodeButton;
 
     private readonly List<LobbyPlayerDisplay> entries = new();
 
@@ -28,11 +34,14 @@ public class LobbyUI : MonoBehaviour
         leaveLobbyButton.onClick.AddListener(LeaveLobby);
 
         startGameButton.onClick.AddListener(StartGame);
+
+        copyCodeButton.onClick.AddListener(CopyJoinCode);
     }
 
     private void Update()
     {
         RefreshPlayerList();
+        UpdateRelayCode();
     }
 
     private void RefreshPlayerList()
@@ -123,4 +132,32 @@ public class LobbyUI : MonoBehaviour
         }
     }
 
+    private void UpdateRelayCode()
+    {
+        if (relayCodeText == null)
+        {
+            return;
+        }
+
+        if (NetworkManager.Singleton.IsHost)
+        {
+            relayCodeText.text = $"Code: {RelayManager.Instance.CurrentJoinCode}";
+        }
+        else
+        {
+            relayCodeText.text = "Connected";
+        }
+    }
+
+    private void CopyJoinCode()
+    {
+        if (!NetworkManager.Singleton.IsHost)
+        {
+            return;
+        }
+
+        GUIUtility.systemCopyBuffer = RelayManager.Instance.CurrentJoinCode;
+
+        Debug.Log("Join code copied");
+    }
 }

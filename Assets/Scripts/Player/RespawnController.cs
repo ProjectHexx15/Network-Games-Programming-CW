@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 using Unity.Netcode;
 
+// manages player respawning and spawn positioning.
+
 public class RespawnController : MonoBehaviour
 {
     [SerializeField] private float respawnDelay = 3f;

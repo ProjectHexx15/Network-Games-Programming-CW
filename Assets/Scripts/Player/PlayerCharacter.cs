@@ -1,6 +1,8 @@
 using UnityEngine;
 using Unity.Netcode;
 
+// stores and synchronices the selected character and asssigns the players spawn
+
 public class PlayerCharacter : NetworkBehaviour
 {
     public NetworkVariable<int> CharacterId = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);

@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 using Unity.Netcode;
 
+// controls bombbehaviour, fuse timing, collisions and explosion triggers
+
 public class Bomb : NetworkBehaviour, IDestructible
 {
     [SerializeField] private float fuseTime = 3f;

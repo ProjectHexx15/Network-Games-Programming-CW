@@ -1,6 +1,8 @@
 using UnityEngine;
 using Unity.Netcode;
 
+// manages player health, lives, damage and elimination logic
+
 public class PlayerLives : NetworkBehaviour, IDamageable
 {
     [SerializeField] private int startingLives = 3;

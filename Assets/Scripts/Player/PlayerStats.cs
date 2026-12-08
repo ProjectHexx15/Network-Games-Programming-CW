@@ -1,6 +1,8 @@
 using UnityEngine;
 using Unity.Netcode;
 
+// stores and synchornices player gameplay stats like speed, bombcount and blast radius.
+
 public class PlayerStats : NetworkBehaviour
 {
     [SerializeField] private int startingBombAmount = 1;

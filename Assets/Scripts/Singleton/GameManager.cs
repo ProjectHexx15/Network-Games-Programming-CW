@@ -3,6 +3,8 @@ using UnityEngine;
 using System;
 using Unity.Netcode;
 
+// controls overall game flow, including states, timers, registration and win conditions.
+
 public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }

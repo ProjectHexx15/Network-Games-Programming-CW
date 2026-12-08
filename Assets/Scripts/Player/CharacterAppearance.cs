@@ -1,6 +1,8 @@
 using UnityEngine;
 using Unity.Netcode;
 
+// updates character visuals and animations based on the chosen network chaaracter
+
 public class CharacterAppearance : NetworkBehaviour
 {
     [SerializeField] private PlayerAnimationController animationController;

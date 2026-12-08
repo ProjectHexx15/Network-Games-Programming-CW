@@ -2,6 +2,8 @@ using UnityEngine;
 using Unity.Netcode;
 using System.Collections;
 
+// manages the creation and synchonisation of explosion effects, damage and destruction on the network
+
 public class ExplosionManager : NetworkBehaviour
 {
     public static ExplosionManager Instance { get; private set; }

@@ -1,6 +1,8 @@
 using UnityEngine;
 using Unity.Netcode;
 
+// handles bomb placemrnt requests and tracks the amount of bombs players can place.
+
 public class BombController : NetworkBehaviour
 {
     [SerializeField] private GameObject bombPrefab;

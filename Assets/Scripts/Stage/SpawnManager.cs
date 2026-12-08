@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using Unity.Netcode;
 
+// manages and assignes spawn locations for connected players
+
 public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager Instance { get; private set; }

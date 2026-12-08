@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 
+// controls the behaviour of players when they die, and determines if they can respawn or not
+
 public class PlayerDeath : MonoBehaviour
 {
     private RespawnController respawnController;

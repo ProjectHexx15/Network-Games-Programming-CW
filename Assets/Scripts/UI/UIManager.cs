@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// controls menu navigation and transitions between ui in the game
+
 public class UIManager : MonoBehaviour
 {
 

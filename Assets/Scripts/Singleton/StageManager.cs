@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine.Tilemaps;
 using Unity.Netcode;
 
+// manages destructible map tiles, item spawning, and collisions with tiles
+
 public class StageManager : NetworkBehaviour
 {
     [SerializeField] private Tilemap destructibleTilemap;

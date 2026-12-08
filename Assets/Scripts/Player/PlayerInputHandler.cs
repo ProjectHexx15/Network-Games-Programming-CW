@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
 
-// handles the input received from player devices, so anyone can play online regardless of control type
+// passes local player input and actions to networked systems
 
 public class PlayerInputHandler : NetworkBehaviour
 {

@@ -1,6 +1,8 @@
 using UnityEngine;
 using Unity.Netcode;
 
+// maintains the network player list and synchornices lobby data, like character selection
+
 public class LobbyManager : NetworkBehaviour
 {
     public static LobbyManager Instance { get; private set; }
